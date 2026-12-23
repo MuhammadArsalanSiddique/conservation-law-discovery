@@ -7,8 +7,8 @@ Two datasets per noise level:
 Held-out evaluation: new orbits (new initial conditions, seed+1000) and the same orbits at
 later times (second half of each run's time span is never used for fitting).
 
-    python scripts/run_search.py --noise 0 0.001 0.01 0.03 --seeds 0 --stability-noise 0.01 --stability-seeds 0 1 2
-    python scripts/run_search.py --datasets B --stability-seeds --add-r --out results/runs_with_r.json
+    python scripts/run_search.py --noise 0 0.001 0.01 0.03 --seeds 0 --stability-noise 0.01 --stability-seeds 1 2 --niterations 200
+    python scripts/run_search.py --datasets B --noise 0 0.001 0.01 0.03 --stability-seeds --niterations 200 --add-r --out results/runs_with_r.json
 """
 from __future__ import annotations
 
@@ -106,8 +106,8 @@ def main():
         epilog=(
             "Examples:\n"
             "  python scripts/run_search.py --noise 0 0.001 0.01 0.03 "
-            "--seeds 0 --stability-noise 0.01 --stability-seeds 0 1 2\n"
-            "  python scripts/run_search.py --datasets B --stability-seeds "
+            "--seeds 0 --stability-noise 0.01 --stability-seeds 1 2 --niterations 200\n"
+            "  python scripts/run_search.py --datasets B --noise 0 0.001 0.01 0.03 --stability-seeds --niterations 200 "
             "--add-r --out results/runs_with_r.json"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
